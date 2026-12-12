@@ -15,10 +15,11 @@ import langchain_community
 
 
 print()
-print("Apple Silicon acceleration:", torch.backends.mps.is_available())
-print("CUDA enabled              :", torch.cuda.is_available())
+print(f"Apple Silicon MPS  : {torch.backends.mps.is_available()}")
+print(f"CUDA enabled       : {torch.cuda.is_available()}")
 if torch.cuda.is_available():
-    print("CUDA Compute Platform:", torch.version.cuda)
+    print(f"CUDA version       : {torch.version.cuda}")
+    print(f"Device             : {torch.cuda.get_device_name(0)}")
 print(f"Python version     : {sys.version_info.major}.{sys.version_info.minor}")
 print(f"PyTorch            : {torch.__version__}")
 print(f"Tiktoken           : {version('tiktoken')}")
