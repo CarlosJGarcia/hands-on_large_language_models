@@ -1,4 +1,4 @@
-**Instalación del entorno** \
+**Conda environment installation** \
 conda create --name hands-on_llm_cuda --clone llm_scratch_cuda \
 conda activate hands-on_llm_cuda \
 conda install -c conda-forge sentencepiece \
@@ -12,7 +12,7 @@ pip install zstandard lz4 \
 pip install sentence-transformers \
 pip install openai \
 
-**Instalación de llama-cpp-python con soporte CUDA** \
+**llama-cpp-python with CUDA installation** \
 sudo apt update \
 sudo apt upgrade -y \
 sudo apt install -y build-essential cmake \
@@ -20,7 +20,7 @@ export CMAKE_ARGS="-DGGML_CUDA=on" \
 export FORCE_CMAKE=1 \
 pip install --upgrade --force-reinstall --no-cache-dir llama-cpp-python \
 
-**Librerías adicionales** \
+**Additional libraries** \
 pip install mteb \
 conda install rich -c conda-forge \
 conda install nltk -c conda-forge \
@@ -35,10 +35,8 @@ pip install rank_bm25 \
 pip install langchain-huggingface
 
 
-
-**No hacer esto ya que rompe todo el entorno -->** conda install umap-learn -c conda-forge \
-**En todo caso, probar esto  -->** pip install umap-learn   
-
+**Don't do this as it breaks the whole environment -->** conda install umap-learn -c conda-forge \
+**In any case, try this  -->** pip install umap-learn   
 
 
 **Sobre la instalación de llama-cpp-python con soporte CUDA** \

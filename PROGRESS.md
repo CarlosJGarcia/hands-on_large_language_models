@@ -19,7 +19,7 @@
 | 12. Fine-Tuning Generation Models | Completed | 28/Apr/2026 | - |
 
 
-### Librerías
+### Libraries
 
 - Data Science:
     - numpy, scipy, pandas
@@ -37,20 +37,20 @@
 
 - Large Language Models:
     - Core
-        - transformers: Modelos de Hugging Face
-        - accelerate  : Bridge  CPU -> GPU de Hugging Face
-        - bitsandbytes: Quantization. La llama transformers cuando al cargar un modelo indicamos el parámetro load_in_4bit=True
+        - transformers: Models in Hugging Face
+        - accelerate  : Bridge  CPU -> GPU, from HF
+        - bitsandbytes: Quantization. Called by Transformers when we load a model with parameter load_in_4bit=True
 
     - Datasets:
-        - datasets       : datasets de Hugging Face
-        - zstandard y lz4: unzipper, usado por datasets
+        - datasets       : HF datasets
+        - zstandard y lz4: unzipper, used by Datasets
 
     - Tokenización:
-        - tokenizers     : tokenizer de Hugging Face
-        - tiktoker       : tokenizer de OpenAI (ChatGPT)
-        - sentencepiece  : tokenizer de Google
-        - protobuf       : serializador de Google
+        - tokenizers     : HF tokenizer
+        - tiktoken       : OpenAI (ChatGPT) tokenizer
+        - sentencepiece  : Google tokenizer
+        - protobuf       : Google serializador
 
-    - Varios:
-        - gensim: Tareas 'clasicas' de NLP (Natural Language Processing) tipo Word2Vec
+    - Diverse:
+        - gensim: Classic NLP (Natural Language Processing) tasks like Word2Vec
 
