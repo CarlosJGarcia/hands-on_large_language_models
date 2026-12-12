@@ -1,4 +1,4 @@
-# Librería transformers de Hugging Face
+# Hugging Face Transformers library
 # Basel 10/Apr/2026
 
 import transformers
@@ -8,26 +8,24 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline, Generati
 # Mute Hugging Face warnings so they do not pollute the console
 transformers.logging.set_verbosity_error()
 
-# Modelo:Microsoft Phi-3-mini 3.8B (billion) parameters, 8 GB VRAM. Text-only, no multimodal. Requires prompt template.
+# Model:Microsoft Phi-3-mini 3.8B (billion) parameters, 8 GB VRAM. Text-only, no multimodal. Requires prompt template.
 # MODEL_ID = "microsoft/Phi-3-mini-4k-instruct"
 
-# Modelo:Microsoft Phi-4-mini 3.8B (billion) parameters. Mismo tamaño, text-only y require template pero mejor en lógica, programación y matemáticas
+# Model:Microsoft Phi-4-mini 3.8B (billion) parameters. Same size, text-only and requires a template. Better in logic, maths and coding
 MODEL_ID = "microsoft/Phi-4-mini-instruct"
-
 CONTEXT_WINDOW_SIZE = 8192
 
 console = Console()
 console.print(f"\nTransformers", style="gold1")
 print(f"transformers:     {transformers.__version__}")
 
-# Load model and tokenizer in the GPU
-
-# IMP: La versión actual de la librería "transformers" ya no soporta el parámetro "trust_remote_code=True" que viene en el libro
-console.print(f"\nCargando el modelo", style="gold1")
-print(f"Loading model {MODEL_ID} in the GPU")
+# Load the model in the GPU
+# IMP: The current version of the "transformers" library no longer supports the "trust_remote_code=True" parameter shown in the book.
+console.print(f"\nLoading model {MODEL_ID} in the GPU", style="gold1", highlight=False)
 model = AutoModelForCausalLM.from_pretrained(MODEL_ID, device_map="cuda", torch_dtype="auto")
 
-console.print(f"\nCargando tokenizer", style="gold1")
+# The tokenizer runs in the CPU. We pass the MODEL_ID so AutoTokenizer selects the right vocabulary for the model
+console.print(f"\nLoading the tokenizer for {MODEL_ID}", style="gold1", highlight=False)
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 
 # Create a pipeline (generator) and define the generation configuration, including context window size
@@ -37,26 +35,22 @@ gen_config = GenerationConfig(max_new_tokens=CONTEXT_WINDOW_SIZE, do_sample=Fals
 )
 
 # Prompit (user input / query)
-console.print(f"\nPrompting", style="gold1")
+console.print(f"\nPrompting #01", style="gold1", highlight=False)
 messages = [{"role": "user", "content": "Résumez Alice au pays des merveilles en deux paragraphes."}]
 output = generator(messages, generation_config=gen_config)
-print(output[0]["generated_text"])
-print()
+print(f"Answer: {output[0]['generated_text']}\n")
 
-console.print(f"\nPrompting", style="gold1")
+console.print(f"\nPrompting #02", style="gold1", highlight=False)
 messages = [{"role": "user", "content": "Generate a training plan, 4 weeks long, to run 5 Kilometers"}]
 output = generator(messages, generation_config=gen_config)
-print(output[0]["generated_text"])
-print()
+print(f"Answer: {output[0]['generated_text']}\n")
 
-console.print(f"\nPrompting", style="gold1")
+console.print(f"\nPrompting #03", style="gold1", highlight=False)
 messages = [{"role": "user", "content": "Dime la receta del pollo al horno"}]
 output = generator(messages, generation_config=gen_config)
-print(output[0]["generated_text"])
-print()
+print(f"Answer: {output[0]['generated_text']}\n")
 
-console.print(f"\nPrompting", style="gold1")
+console.print(f"\nPrompting #04", style="gold1", highlight=False)
 messages = [{"role": "user", "content": "An wie vielen Städten kommt der Rhein vorbei?"}]
 output = generator(messages, generation_config=gen_config)
-print(output[0]["generated_text"])
-print()
+print(f"Answer: {output[0]['generated_text']}\n")
