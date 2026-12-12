@@ -20,7 +20,8 @@ console.print(f"\nTransformers", style="gold1")
 print(f"transformers:     {transformers.__version__}")
 
 # Load the model in the GPU
-# IMP: The current version of the "transformers" library no longer supports the "trust_remote_code=True" parameter shown in the book.
+# IMP: The current version of the "transformers" library no longer supports the "trust_remote_code=True" parameter shown in the book
+# dtype="auto" loads the weights in the precision stored in the model 
 console.print(f"\nLoading model {MODEL_NAME} in the GPU", style="gold1", highlight=False)
 model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, device_map="cuda", torch_dtype="auto")
 
@@ -58,3 +59,8 @@ messages = [{"role": "user", "content": "An wie vielen Städten kommt der Rhein 
 print(f"Question: {messages[0]['content']}")
 output = generator(messages, generation_config=gen_config)
 print(f"Answer: {output[0]['generated_text']}\n")
+
+# Hardware Monitoring (nvidia-smi) during execution on the RTX 3060:
+# VRAM Usage: The model reserves approximately 7.7 GB
+# Compute Load: GPU utilization peaks at 68% during the generation phase, with power consumption stabilized around 102W
+# Thermal Management: Temperature around 53°C with the fans running at 53%
